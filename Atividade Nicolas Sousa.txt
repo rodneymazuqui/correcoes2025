@@ -1,0 +1,21 @@
+create database atividade;
+
+use atividade;
+
+create table vendedor (
+    id int auto_increment primary key,
+    nome varchar(100) not null,
+    salario DECIMAL(10,2) not null
+);
+
+
+insert into vendedor (nome, salario) values
+('João Silva', 2500.00);
+
+
+DELIMITER $$;
+CREATE PROCEDURE stored_procedure()
+BEGIN
+    SELECT * FROM vendedor;
+END $$;
+DELIMITER ;

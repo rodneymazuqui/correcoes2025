@@ -1,0 +1,1 @@
+Professor, como a gente não aprendeu a conectar php e banco de dados a tempo, me falaram que podia mandar só o banco de dados

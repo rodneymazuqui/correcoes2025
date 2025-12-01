@@ -1,0 +1,23 @@
+DELIMITER $$;
+
+CREATE DATABASE IF NOT EXISTS atividade;
+USE atividade;
+
+CREATE TABLE IF NOT EXISTS vendedor (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    salario DECIMAL(10, 2) NOT NULL
+);
+
+INSERT INTO vendedor (nome, salario) VALUES
+('João Silva', 3500.50),
+('Maria Souza', 4200.00),
+('Pedro Santos', 2800.75),
+('Ana Ferreira', 5100.25);
+
+CREATE PROCEDURE selecionar_vendedores()
+BEGIN
+    SELECT nome, salario FROM vendedor;
+END $$;
+
+DELIMITER ;

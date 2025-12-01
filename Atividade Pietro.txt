@@ -1,0 +1,21 @@
+Create database atividade;
+use atividade;
+
+create table vendedor (
+nome varchar(100),
+salario decimal(10,2)
+);
+
+insert into vendedor (nome, salario) values
+('Lucas Silva', 1500),
+('Josoares de Jesus', 2000),
+('Yasmin Pilheiros', 2300);
+
+DELIMITER $$;
+
+CREATE PROCEDURE listar_vendedor()
+BEGIN
+    SELECT * FROM vendedor;
+END $$;
+
+DELIMITER ;

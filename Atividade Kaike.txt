@@ -1,0 +1,20 @@
+CREATE DATABASE atividade;
+USE atividade;
+
+CREATE TABLE vendedor (
+    nome VARCHAR(100),
+    salario DECIMAL(10,2)
+);
+
+INSERT INTO vendedor (nome, salario) VALUES
+('José Silva', 4600.00),
+('Luciane Costa',  6000.00),
+('Rosangela Matos', 3500.00),
+('Jonathan Rocha', 20000.00);
+
+DELIMITER //
+CREATE PROCEDURE sp_consulta_vendedores()
+BEGIN
+    SELECT nome, salario FROM vendedor;
+END //
+DELIMITER ;

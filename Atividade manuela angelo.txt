@@ -1,0 +1,26 @@
+create database atividade;
+use atividade;
+
+create table vendedor
+( codigo_vendedor int not null auto_increment,
+ nome_vendedor varchar(40),
+ salario_fixo numeric(10,2),
+ primary key (codigo_vendedor)
+);
+
+//inserindo exemplos:
+
+insert into vendedor (nome_vendedor, salario_fixo)
+values
+('João Barbosa', 3000.00),
+('Maria Moreira', 4500.00),
+('Ricardo Pereira', 2000.00);
+
+delimiter $$
+
+create procedure sp_listar_vendedores()
+begin
+select codigo_vendedor, nome vendedor, salario fixo
+from vendedor
+end $$
+delimiter;

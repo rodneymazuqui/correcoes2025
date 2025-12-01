@@ -1,0 +1,22 @@
+CREATE DATABASE atividade;
+USE atividade;
+
+CREATE TABLE vendedor (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    salario DECIMAL(10,2)
+);
+
+INSERT INTO vendedor (nome, salario) VALUES
+('Rodney', 3500.00),
+('Sérgio', 3200.50),
+('Bruno', 3800.75);
+
+DELIMITER $$;
+
+CREATE PROCEDURE listar_vendedores()
+BEGIN
+    SELECT * FROM vendedor;
+END $$;
+
+DELIMITER ;
